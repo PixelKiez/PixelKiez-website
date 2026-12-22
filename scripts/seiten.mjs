@@ -76,9 +76,11 @@ export const SPRACHPAARE = [
       ['/#pfad', '/en/#pfad'],
       ['/#faq', '/en/#faq'],
       ['/#website', '/en/#website'],
-      /* Zwei Service-Knoten nennen seit den Leistungsseiten die Seite, die
-         sie beschreibt. Ohne diese beiden Zeilen zeigte die englische
+      /* Die Service-Knoten nennen seit den Leistungsseiten die Seite, die
+         sie beschreibt. Ohne diese Pfadwechsel zeigte die englische
          Startseite im JSON-LD auf die deutsche Fassung. */
+      ['/webdesign-redesign/', '/en/web-design/'],
+      ['/seo-geo/', '/en/seo-geo/'],
       ['/digitale-funktionen/', '/en/digital-features/'],
       ['/care/', '/en/care/'],
     ],
@@ -96,17 +98,7 @@ export const SPRACHPAARE = [
       ['/#website', '/en/#website'],
     ],
   },
-  /* --- Leistungsseiten.
-
-     Drei der vier Leistungsfelder der Startseite haben eine eigene Seite.
-     Das vierte — SEO, GEO und AI Visibility — hat bewusst keine: seine
-     fachliche Vertiefung steht bereits im Wissensbereich, und eine zweite
-     Seite daneben waere dieselbe Erklaerung unter einer zweiten Adresse.
-     Die Leistungskarte verweist deshalb auf /wissen/seo-geo-ai-visibility/.
-
-     Die englischen Adressen uebersetzen den Slug, wie im Wissensbereich und
-     anders als bei /website-analyse/. /care/ heisst in beiden Fassungen
-     gleich, weil der Begriff selbst schon englisch ist. */
+  /* --- Leistungsseiten. SEO und GEO haben eine transaktionale Leistungsseite; der Wissensartikel bleibt eine unabhängige fachliche Vertiefung. */
   {
     quelle: 'webdesign-redesign.html',
     zielDe: 'webdesign-redesign/index.html',
@@ -118,6 +110,20 @@ export const SPRACHPAARE = [
       ['/webdesign-redesign/#webpage', '/en/web-design/#webpage'],
       ['/webdesign-redesign/#leistung', '/en/web-design/#leistung'],
       ['/webdesign-redesign/#breadcrumb', '/en/web-design/#breadcrumb'],
+      ['/#website', '/en/#website'],
+    ],
+  },
+  {
+    quelle: 'seo-geo.html',
+    zielDe: 'seo-geo/index.html',
+    zielEn: 'en/seo-geo/index.html',
+    pfadDe: '/seo-geo/',
+    pfadEn: '/en/seo-geo/',
+    ldTausch: [
+      ['/seo-geo/', '/en/seo-geo/'],
+      ['/seo-geo/#webpage', '/en/seo-geo/#webpage'],
+      ['/seo-geo/#leistung', '/en/seo-geo/#leistung'],
+      ['/seo-geo/#breadcrumb', '/en/seo-geo/#breadcrumb'],
       ['/#website', '/en/#website'],
     ],
   },

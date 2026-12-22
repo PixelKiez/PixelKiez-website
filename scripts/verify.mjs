@@ -37,11 +37,12 @@ const SEITEN = [
   { pfad: 'en/imprint.html',               lang: 'en', kanonisch: '/en/imprint.html',  paar: { partner: '/impressum.html',  schalter: 'DE' } },
   { pfad: 'datenschutz.html',              lang: 'de', kanonisch: '/datenschutz.html', paar: { partner: '/en/privacy.html', schalter: 'EN' } },
   { pfad: 'en/privacy.html',               lang: 'en', kanonisch: '/en/privacy.html',  paar: { partner: '/datenschutz.html', schalter: 'DE' } },
-  /* Leistungsseiten. Drei der vier Leistungsfelder der Startseite haben eine
-     eigene Seite; das vierte (SEO, GEO und AI Visibility) verweist bewusst
-     auf den vorhandenen Wissensbeitrag statt auf eine eigene Adresse. */
+  /* Leistungsseiten. Alle vier Felder haben eine eigene Leistungsseite;
+     der Wissensbereich bleibt die fachliche Vertiefung. */
   { pfad: 'webdesign-redesign/index.html',    lang: 'de', kanonisch: '/webdesign-redesign/',    leistung: true, paar: { partner: '/en/web-design/',          schalter: 'EN' } },
   { pfad: 'en/web-design/index.html',         lang: 'en', kanonisch: '/en/web-design/',         leistung: true, paar: { partner: '/webdesign-redesign/',     schalter: 'DE' } },
+  { pfad: 'seo-geo/index.html',               lang: 'de', kanonisch: '/seo-geo/',               leistung: true, paar: { partner: '/en/seo-geo/',            schalter: 'EN' } },
+  { pfad: 'en/seo-geo/index.html',            lang: 'en', kanonisch: '/en/seo-geo/',            leistung: true, paar: { partner: '/seo-geo/',               schalter: 'DE' } },
   { pfad: 'digitale-funktionen/index.html',   lang: 'de', kanonisch: '/digitale-funktionen/',   leistung: true, paar: { partner: '/en/digital-features/',    schalter: 'EN' } },
   { pfad: 'en/digital-features/index.html',   lang: 'en', kanonisch: '/en/digital-features/',   leistung: true, paar: { partner: '/digitale-funktionen/',    schalter: 'DE' } },
   { pfad: 'care/index.html',                  lang: 'de', kanonisch: '/care/',                  leistung: true, paar: { partner: '/en/care/',               schalter: 'EN' } },
@@ -645,9 +646,9 @@ async function verify() {
     F('sitemap.xml fehlt in dist/');
   } else {
     const sitemap = await readFile(join(ZIEL, 'sitemap.xml'), 'utf8');
-    for (const pf of wissensPfade) {
+    for (const pf of [...wissensPfade, '/seo-geo/', '/en/seo-geo/']) {
       if (!sitemap.includes(`<loc>${DOMAIN}${pf}</loc>`))
-        F(`sitemap.xml nennt die freigegebene Wissensseite ${pf} nicht`);
+        F(`sitemap.xml nennt die freigegebene Seite ${pf} nicht`);
     }
   }
 
@@ -862,14 +863,11 @@ async function verify() {
     'Conversion & digitale Funktionen',
     'Care & Weiterentwicklung',
   ];
-  /* Wohin jede Karte fuehrt, in derselben Reihenfolge. Feld 02 hat bewusst
-     keine eigene Seite: seine Vertiefung steht im Wissensbereich, und eine
-     zweite Seite daneben waere dieselbe Erklaerung unter einer zweiten
-     Adresse. Das Ziel steht hier mit, damit ein spaeterer Griff nach einer
-     eigenen SEO-Seite an dieser Tabelle auffaellt statt still zu passieren. */
+  /* Jede Karte fuehrt auf die passende Leistungsseite; der Wissensbeitrag
+     bleibt separat erreichbar. */
   const LEISTUNGEN_ZIEL_DE = [
     '/webdesign-redesign/',
-    '/wissen/seo-geo-ai-visibility/',
+    '/seo-geo/',
     '/digitale-funktionen/',
     '/care/',
   ];
@@ -1016,8 +1014,7 @@ async function verify() {
     /* Jede Karte muss irgendwohin fuehren — in beiden Fassungen. Der Pfeil
        oben rechts verspricht einen Weg; eine Karte ohne Ziel bricht dieses
        Versprechen, und zwar lautlos. In der deutschen Fassung steht ausserdem
-       fest, wohin: Feld 02 auf den vorhandenen Wissensbeitrag, die drei
-       anderen auf ihre Leistungsseite. Die englische Fassung traegt an diesen
+       fest, wohin: alle vier Felder auf ihre jeweiligen Leistungsseiten. Die englische Fassung traegt an diesen
        Stellen die uebersetzten Adressen und wird nur auf Vorhandensein
        geprueft — den Pfadtausch selbst nimmt W-3 auseinander. */
     for (const [n, m] of kartenTreffer.entries()) {

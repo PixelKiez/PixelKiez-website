@@ -13,6 +13,8 @@
 - `Website-Analyse (englisch) → https://pixelkiez.de/en/website-analyse/`: dieselbe Seite auf Englisch.
 - `Webdesign & Redesign → https://pixelkiez.de/webdesign-redesign/`: Leistungsseite. Wann ein Redesign auf vorhandener Basis reicht und wann eine Neuentwicklung sinnvoll wird, Informationsarchitektur vor Gestaltung, UX/Performance/Accessibility, Relaunch mit strukturierter SEO-Migration.
 - `Webdesign & Redesign (englisch) → https://pixelkiez.de/en/web-design/`: dieselbe Seite auf Englisch.
+- `SEO, GEO und Local SEO → https://pixelkiez.de/seo-geo/`: Leistungsseite für technische SEO-Prüfung, lokale Auffindbarkeit, Inhalte und Messung.
+- `SEO, GEO und Local SEO (englisch) → https://pixelkiez.de/en/seo-geo/`: dieselbe Seite auf Englisch.
 - `Conversion & digitale Funktionen → https://pixelkiez.de/digitale-funktionen/`: Leistungsseite. Geführte Anfragewege, Terminbuchung, Bewerbungsstrecken, Standort- und Servicefinder, Anbindung bestehender Systeme — und die Grenze zum separaten Entwicklungsprojekt.
 - `Conversion & digitale Funktionen (englisch) → https://pixelkiez.de/en/digital-features/`: dieselbe Seite auf Englisch.
 - `Care & Weiterentwicklung → https://pixelkiez.de/care/`: Leistungsseite. Betrieb, Monitoring, Updates, Backups und kleinere Änderungen nach dem Launch, mit klarer Trennung zwischen Care und Weiterentwicklung.
@@ -30,8 +32,7 @@
 
 ## Was Pixelkiez macht
 
-Vier Leistungsfelder. Drei haben eine eigene Seite; die Vertiefung zum vierten
-steht im Wissensbereich.
+Vier Leistungsfelder mit jeweils eigener Leistungsseite. Der Wissensbereich erklärt fachliche Hintergründe.
 
 - **Webdesign und Redesign** — neue Websites und Überarbeitung bestehender Auftritte, einschließlich Relaunch mit SEO-Migration.
 - **SEO, GEO und AI Visibility** — technische SEO-Basis, Local SEO, Informationsstruktur, strukturierte Unternehmensdaten und die Vorbereitung und Beobachtung von Auffindbarkeit in KI-Suchen wie ChatGPT, Perplexity, Claude und Google AI Overviews. Systematische Arbeit, keine Zusage über Platzierungen oder Erwähnungen.
@@ -66,7 +67,7 @@ Alle Inhalte sind serverseitig gerendert und ohne JavaScript lesbar. Die
 Startseite trägt strukturierte Daten nach schema.org (ProfessionalService,
 WebSite, WebPage, Service, FAQPage, ImageObject, Person) im Kopfbereich als
 JSON-LD; der Wissens-Hub trägt CollectionPage, ItemList und BreadcrumbList,
-die sechs Beiträge jeweils Article, WebPage und BreadcrumbList, die drei
+die sechs Beiträge jeweils Article, WebPage und BreadcrumbList, die vier
 Leistungsseiten jeweils WebPage, Service und BreadcrumbList.
 Dieser Eintrag beschreibt, was es gibt. Er ist keine Zusage darüber, ob ein
 System die Datei liest oder die genannten Seiten verwendet.

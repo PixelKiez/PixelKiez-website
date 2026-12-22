@@ -87,9 +87,15 @@ zusichern 'Content-Type: text/html'                        grep -qi '^Content-Ty
 echo "Rumpf:"
 zusichern 'beginnt mit einem DOCTYPE (Schreibweise egal)'  rumpf_beginnt_mit_doctype "$body"
 zusichern '<html lang="de">'                               grep -q '<html lang="de"' "$body"
-zusichern '<title>Pixelkiez …'                             grep -q '<title>Pixelkiez' "$body"
+zusichern 'neuer Startseiten-Titel'                       grep -Fq '<title>Webdesign Berlin zum Festpreis | Pixelkiez</title>' "$body"
 zusichern 'canonical auf https://pixelkiez.de/'            grep -q 'rel="canonical" href="https://pixelkiez.de/"' "$body"
 zusichern 'Einstieg in den Wissensbereich'                 grep -q 'href="/wissen/"' "$body"
+zusichern 'Einstieg zur SEO-Leistung'                     grep -Fq 'href="/seo-geo/"' "$body"
+
+curl --fail --silent --show-error -o "$body" \
+  "http://127.0.0.1:${WEB_PORT}/seo-geo/"
+zusichern 'SEO-Leistungsseite mit eigenem Canonical'       grep -Fq 'rel="canonical" href="https://pixelkiez.de/seo-geo/"' "$body"
+
 
 health="$(curl --fail --silent --show-error "http://127.0.0.1:${WEB_PORT}/api/health")"
 node -e '

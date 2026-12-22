@@ -37,12 +37,12 @@ RUN test -f dist/index.html && test -d dist/assets/fonts
 # den fuenf von Trivy benannten Modulen ausdruecklich angehoben. Keine
 # Erweiterung, kein Plugin, kein fremdes Laufzeitimage.
 #
-# Die Toolchain des Builder-Images ist bewusst nicht per Digest festgenagelt:
-# ein Rebuild soll kuenftige stdlib-Korrekturen mitnehmen. Festgenagelt ist,
-# worauf es fuer die Reproduzierbarkeit ankommt — die Caddy-Version und die
-# fuenf Modulstaende. Der Bauschritt gibt beides ins Protokoll aus.
+# Die Toolchain wird explizit auf die korrigierte Patch-Version festgelegt.
+# Go laedt sie bei Bedarf ueber den normalen, verifizierten Modulmechanismus.
+# Caddy-Version, Compiler und sicherheitsrelevante Modulstaende bleiben
+# nachvollziehbar und werden im Build geprueft.
 FROM caddy:2.11.7-builder-alpine AS caddybuild
-ENV CGO_ENABLED=0
+ENV CGO_ENABLED=0 GOTOOLCHAIN=go1.27.5
 WORKDIR /caddy
 COPY caddy/main.go ./main.go
 # Zwei Fallen liegen hier hintereinander, beide gemessen am 04.09.2026.
@@ -77,15 +77,20 @@ COPY caddy/main.go ./main.go
 # Weil beide Ruecknahmen lautlos passieren, steht danach eine Gegenprobe:
 # stimmt eine der fuenf Versionen nicht, bricht der Bauschritt ab, statt ein
 # Binary auszuliefern, das anders zusammengesetzt ist als angegeben.
-RUN go mod init pixelkiez/caddy \
+# Stand 22.12.2026: Trivy meldete acht HIGH-Befunde in Go 1.27.3,
+# x/net v0.61.0 und compress v1.20.1. Die korrigierten Versionen sind
+# Go 1.27.5, x/net v0.64.0 und compress v1.20.2. x/net verlangt laut
+# go.mod zugleich x/crypto v0.60.0 und x/text v0.44.0.
+RUN test "$(go env GOVERSION)" = "go1.27.5" \
+ && go mod init pixelkiez/caddy \
  && go get github.com/caddyserver/caddy/v2@v2.11.7 \
  && go mod tidy \
- && go get golang.org/x/crypto@v0.58.0 golang.org/x/net@v0.61.0 \
-           golang.org/x/text@v0.43.0 google.golang.org/grpc@v1.84.0 \
-           github.com/go-jose/go-jose/v4@v4.1.6 \
- && for paar in golang.org/x/crypto@v0.58.0 golang.org/x/net@v0.61.0 \
-                golang.org/x/text@v0.43.0 google.golang.org/grpc@v1.84.0 \
-                github.com/go-jose/go-jose/v4@v4.1.6; do \
+ && go get golang.org/x/crypto@v0.60.0 golang.org/x/net@v0.64.0 \
+           golang.org/x/text@v0.44.0 google.golang.org/grpc@v1.84.0 \
+           github.com/go-jose/go-jose/v4@v4.1.6 github.com/klauspost/compress@v1.20.2 \
+ && for paar in golang.org/x/crypto@v0.60.0 golang.org/x/net@v0.64.0 \
+                golang.org/x/text@v0.44.0 google.golang.org/grpc@v1.84.0 \
+                github.com/go-jose/go-jose/v4@v4.1.6 github.com/klauspost/compress@v1.20.2; do \
       modul="${paar%@*}"; soll="${paar#*@}"; ist="$(go list -m -f '{{.Version}}' "$modul")"; \
       if [ "$ist" != "$soll" ]; then \
         echo "Abbruch: ${modul} steht auf ${ist} statt ${soll}"; exit 1; \
@@ -96,7 +101,7 @@ RUN go mod init pixelkiez/caddy \
  && go version \
  && go list -m github.com/caddyserver/caddy/v2 golang.org/x/crypto \
       golang.org/x/net golang.org/x/text google.golang.org/grpc \
-      github.com/go-jose/go-jose/v4 github.com/go-jose/go-jose/v3
+      github.com/go-jose/go-jose/v4 github.com/go-jose/go-jose/v3 github.com/klauspost/compress
 
 FROM caddy:2.11.7-alpine
 

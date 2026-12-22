@@ -70,8 +70,29 @@
       ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted",
     });
     window.gtag("js", new Date());
-    window.gtag("config", ANALYTICS_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var config = { allow_google_signals: false, allow_ad_personalization_signals: false };
+    // Das Analyseformular kann eine Kundenadresse in der URL enthalten.
+    // Diesen Parameter nicht als Teil des Analytics-Seitenaufrufs übergeben.
+    if (/^\/(?:en\/)?website-analyse\/$/.test(window.location.pathname)) {
+      var adresse = new URL(window.location.href);
+      adresse.searchParams.delete("url");
+      config.page_location = adresse.href;
+    }
+    window.gtag("config", ANALYTICS_ID, config);
     skript("https://www.googletagmanager.com/gtag/js?id=" + ANALYTICS_ID);
+  };
+  // Nur erfolgreich zugestellte, von der API bestätigte Anfragen zählen.
+  // Keine Formulardaten oder URL-Abfrageparameter an Analytics übergeben.
+  window.pixelkiezTrackLead = function (isAnalysis) {
+    if (!analyseGeladen || window["ga-disable-" + ANALYTICS_ID] === true || typeof window.gtag !== "function") return;
+    try {
+      var referrer = document.referrer ? new URL(document.referrer) : null;
+      window.gtag("event", "generate_lead", {
+        lead_type: isAnalysis === true ? "website_analysis" : "contact",
+        page_location: window.location.origin + window.location.pathname,
+        page_referrer: referrer ? referrer.origin + referrer.pathname : "",
+      });
+    } catch (e) { /* Statistik darf den Kontakt nicht beeinträchtigen. */ }
   };
   // Beim Widerruf die Analytics-Cookies (_ga, _ga_<ID>) entfernen. Google
   // setzt sie auf die oberste Domain, deshalb jede Stufe des Hostnamens.
