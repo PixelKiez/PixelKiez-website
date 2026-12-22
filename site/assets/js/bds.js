@@ -1610,6 +1610,15 @@
         body: JSON.stringify(payload)
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
+        // Nur eine bestätigte Zustellung zählt. Trockenläufe und fehlerhafte
+        // Antwortkörper bleiben ungezählt. Formverhalten bleibt unverändert.
+        if (typeof window.pixelkiezTrackLead === 'function') {
+          try {
+            r.clone().json().then(function (result) {
+              if (result && result.ok === true && !result.hinweis) window.pixelkiezTrackLead(!!urlFeld);
+            }).catch(function () {});
+          } catch (e) { /* Statistik darf den Kontakt nicht beeinträchtigen. */ }
+        }
         form.reset();
         done();
         say('ok', '<strong>Angekommen.</strong> Sie erhalten innerhalb eines Werktags eine qualifizierte Antwort, kein Newsletter und kein unangekündigter Verkaufsanruf.');
